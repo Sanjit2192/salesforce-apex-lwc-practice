@@ -1,0 +1,22 @@
+<template>
+    <lightning-card title = "LWC-WIRE-Account Details" icon-name="standard:account">
+
+        
+        
+    <p></p>
+    <p><b>*   Display Account in visiting Card Format  **</b></p>
+    <lightning-layout multiple-rows="true">
+        <template if:true =  {siddu.data}>
+            <template for:each={siddu.data} for:item="ac">
+               <lightning-layout-item key={ac.Id} size="5">
+                <lightning-card title={ac.Name} icon-name = "standard:account">
+                    <b>Phone Number: </b>{ac.Phone} <p></p>
+                    <b>Rating: </b>{ac.Rating}      <p></p>
+                    <b>Industry: </b>{ac.Industry}
+                </lightning-card>
+               </lightning-layout-item>
+            </template>    
+        </template>
+    </lightning-layout>
+    </lightning-card>
+</template>

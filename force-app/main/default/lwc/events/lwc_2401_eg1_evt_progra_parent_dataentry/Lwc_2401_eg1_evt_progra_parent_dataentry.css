@@ -1,0 +1,25 @@
+/* Card background */
+lightning-card {
+    --slds-c-card-color-background: #ffffff;
+    --slds-c-card-radius-border: 12px;
+}
+
+/* Wrapper for employee details */
+.emp-details {
+    margin-top: 20px;
+    padding: 16px;
+    background-color: #f4f6f9;
+    border-radius: 10px;
+    border-left: 5px solid #1b96ff;
+}
+
+/* Each row */
+.emp-details p {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+/* Label styling */
+.emp-details b {
+    color: #16325c;
+}

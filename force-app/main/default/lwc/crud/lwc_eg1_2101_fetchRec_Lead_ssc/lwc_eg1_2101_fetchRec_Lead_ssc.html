@@ -1,0 +1,48 @@
+<template>
+    <lightning-card title="Fetch Lead Record - SSC " icon-name="standard:lead" class="slds-card">
+
+        <div class="slds-p-around_medium">
+            <lightning-input label="Enter Name" onchange={capSearch} type="search" placeholder="Eg.Enter Keyword here"></lightning-input>
+        </div>
+        
+        <div class="slds-p-around_medium slds-align_absolute-center">
+            <lightning-button label="Search" onclick={handleSearch} icon-name="utility:search"></lightning-button>
+        </div>
+
+        <div>
+            <lightning-layout multiple-rows="true" class="slds-p-around_medium">
+                <template if:true={data}>
+                    <template for:each={data} for:item="lead">
+                        <lightning-layout-item key={lead.Id} size="4" class="slds-p-around_small">
+                            <lightning-card>
+                                <div slot="title">
+                                    <b>Name : </b> {lead.Name}
+                                </div>
+                                
+                                <div class="slds-p-around_small">
+                                    <p> <b>Title : </b>    {lead.Title} </p>
+                                    <p> <b>Company : </b>    {lead.Company} </p>
+                                    <p> <b>Email : </b>    {lead.Email}</p>
+                                    <p> <b>Phone : </b>    {lead.Phone} </p>
+                                    <p> <b>Status : </b>    {lead.Status}</p>
+                                </div>
+                            </lightning-card>
+                        </lightning-layout-item>
+                    </template>
+                </template>
+            </lightning-layout>
+        </div>
+
+         <!-- Divider -->
+          
+        <div class="slds-border_top slds-m-vertical_medium"></div>
+        
+         <!--  SECTION 2: TABLE -->
+
+         <div class="slds-p-around-medium">
+            <lightning-datatable data={data} key-field="Id" columns={column} hide-checkbox-column="true" ></lightning-datatable>
+         </div>
+
+    </lightning-card>
+    
+</template>

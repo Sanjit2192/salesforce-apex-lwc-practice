@@ -1,0 +1,30 @@
+<template>
+
+    <lightning-card title="Get Records Through Button" icon-name="standard:contact"></lightning-card>
+    
+    <lightning-input label="Enter the contact name to search" type="search" onchange={capConvalue}></lightning-input>
+    <p></p>
+    <lightning-button label="Get Records" variant="neutral" icon-name="utility:variable" onclick={getRecord}></lightning-button>
+
+    <p></p>
+
+    <lightning-layout multiple-rows="true">
+        <template if:true={contacts}>
+            <template for:each={contacts} for:item="con">
+                <lightning-layout-item key={con.Id} size="3">
+                    <lightning-card  icon-name="standard:contact">
+                        <div slot="title">
+                            <b>{con.FirstName} {con.LastName}</b>
+                        </div>
+                        <b>Phone : </b> {con.Phone} <p></p>
+                        <b>Email : </b> {con.Email}  <p></p>
+                        <b>Fax : </b> {con.Fax}   <p></p>
+                        <b>City  : </b> {con.MailingCity}   <p></p>
+                        <b>Country  : </b> {con.MailingCountry}  <p></p>
+                        <b>Description : </b> {con.Description}  
+                    </lightning-card>
+                </lightning-layout-item>
+            </template>
+        </template>
+    </lightning-layout>
+</template>

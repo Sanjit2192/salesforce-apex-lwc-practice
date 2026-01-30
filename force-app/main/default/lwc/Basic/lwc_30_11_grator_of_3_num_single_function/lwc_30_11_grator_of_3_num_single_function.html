@@ -1,0 +1,20 @@
+<template>
+    lwc_30_11_grator_of_3_num_single_function
+
+    <lightning-card title="Grator Number Calculator">
+        <lightning-input label="Enter 1st Number" onchange={CallMe} value={Num1} name="N1"></lightning-input> 
+        <lightning-input label="Enter 2nd Number" onchange={CallMe} value={Num2} name="N2"></lightning-input>
+        <lightning-input label="Enter 3rd Number" onchange={CallMe} value={Num3} name="N3"></lightning-input>
+
+
+        <lightning-button label="Calculate" onclick={CallMe} variant="success" icon-name="standard:variable" name="btn1"></lightning-button>
+        <lightning-button label="Clear" onclick={CallMe} variant="destructive" icon-name="standard:clear"    name="btn2"></lightning-button>
+
+        <p>=========================*********************=======================**********************************</p>
+
+        <p><b>Grator Number is :{Grator}</b></p>
+        
+
+    </lightning-card>
+    
+</template>

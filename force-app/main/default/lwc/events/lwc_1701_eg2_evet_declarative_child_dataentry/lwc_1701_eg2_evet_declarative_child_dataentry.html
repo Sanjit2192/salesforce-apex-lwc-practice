@@ -1,0 +1,14 @@
+<template>
+    <lightning-card title="LWC EVENT DECLARATIVE - CHILD - DATA ENTRY " icon-name="standard:contact">
+
+        <lightning-input label="Enter Employee Name" onchange={capName} value={EmpName}></lightning-input>
+        <lightning-input label="Enter Employee Phone" onchange={capPhone} value={EmpPhone} ></lightning-input>
+        <lightning-input label="Enter Employee Salary" onchange={capSalary} value={EmpSalary} ></lightning-input>
+        <lightning-input label="Enter Employee City" onchange={capCity} value={EmpCity} ></lightning-input>
+        <lightning-input label="Enter Employee Country" onchange={capCountry} value={EmpCountry} ></lightning-input>
+
+        <lightning-button label="Submit" variant="success" onclick={handleSubmit} icon-name="standard:variable"> </lightning-button>
+        <lightning-button label="Clear" variant="destructive" onclick={handleClear} icon-name="utility:clear"> </lightning-button>
+    </lightning-card>
+    
+</template>

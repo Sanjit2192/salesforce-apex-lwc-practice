@@ -1,0 +1,9 @@
+.myBox{
+    font-size: 15px;
+    font-weight: bold;
+    border: 10px;
+    border-style: groove;
+    border-radius: 4px;
+    border-color: brown;
+
+}

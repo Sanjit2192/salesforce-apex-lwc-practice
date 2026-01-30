@@ -1,0 +1,47 @@
+<template>
+    <lightning-card title="Update Record Page - Contact" icon-name="standard:contact">
+        <div class="search">
+            <lightning-input label="Enter Contact Name to Search" onchange={capSearchName} type="search" placeholder="Enter Here"></lightning-input>
+        </div>
+
+        <lightning-button label="Search" onclick={handleSearch} icon-name="standard:variable" variant="success" ></lightning-button>
+
+        <lightning-layout multiple-rows="true">
+            <template if:true={contact.data}>
+                <template for:each={contact.data} for:item="cont">
+                    <lightning-layout-item key={cont.Id} size="4">
+                        <div class="box">
+                            <lightning-card icon-name="standard:contact">
+                                <div slot="title">
+                                    <b>{cont.FirstName} {cont.LastName}</b>
+                                </div>
+                                <b>Phone : </b> {cont.Phone} <p></p>
+                                <b>Email : </b> {cont.Email} <p></p>
+                                <b>Department : </b> {cont.Department} <p></p>
+                                <b>Title : </b> {cont.Title} <p></p>
+                                <b>Mailing Country : </b> {cont.MailingCountry} <p></p>
+                                <b>Mailing City : </b> {cont.MailingCity} <p></p>
+                            </lightning-card>
+                        </div>
+                    </lightning-layout-item>
+                </template>
+            </template>
+        </lightning-layout>    
+
+        <p></p><p></p> <p></p> <p></p><p></p><p></p>
+
+        <b>*********************************************************************************************************************************************************************************************************************************</b>
+
+
+        <lightning-card title="Table View">
+            <template if:true={contact.data}>
+                <lightning-datatable key-field="Id"  columns={column} data={contact.data} draft-values={draftValues} onsave={handleTable} hide-checkbox-column="true"></lightning-datatable>
+            </template>
+        </lightning-card>
+
+
+
+        
+        
+    </lightning-card>
+</template>

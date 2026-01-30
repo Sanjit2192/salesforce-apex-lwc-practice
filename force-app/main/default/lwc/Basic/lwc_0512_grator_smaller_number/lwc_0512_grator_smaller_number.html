@@ -1,0 +1,31 @@
+<template>
+    <lightning-card >
+        <div slot="title" style="font-weight:bold;font-size:20px ;display:flex;gap:8px"  >
+            <lightning-icon icon-name="utility:variable" size="small"></lightning-icon>
+            Grator And Smaller Number
+        </div>
+        
+        <lightning-input label="Enter 1st Number " ></lightning-input>
+        <lightning-input label="Enter 1st Number " ></lightning-input>
+        <lightning-input type="email"></lightning-input>
+        <lightning-input type="password"></lightning-input>
+        <lightning-input type="date"></lightning-input>
+
+        <div slot="actions" style="font-weight:bold;font-size:20px ;display:flex;gap:8px"  >
+            <lightning-button label="Show Answer" ></lightning-button>
+        </div>
+
+        <lightning-input 
+    label="Enter Number"
+    onfocus={handleFocus}
+    onblur={handleBlur}
+    onchange={handleChange}
+    oninput={handleTyping}>
+</lightning-input>
+
+        
+
+
+
+    </lightning-card>
+</template>

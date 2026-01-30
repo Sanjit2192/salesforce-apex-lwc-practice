@@ -1,0 +1,45 @@
+<template>
+    <lightning-card title="LWC - @WIRE - Get Accounts Records" icon-name="standard:account">
+
+        <lightning-input label="Enter Account Name to Search" type="search" onchange={capSearchText}></lightning-input>
+        <lightning-button label="Get Accounts" variant="success" onclick={getMe} icon-name="utility:variable"> </lightning-button>
+
+        <p></p>
+        <p><b>=======================================Display Account In Visiting Card Format========================================================================</b></p>
+
+        <lightning-layout multiple-rows="true">
+            <template if:true={acc.data}>
+                <template for:each={acc.data} for:item="acc">
+                    <lightning-layout-item key={acc.Id} size="4">
+                        <div class="myBox">
+                          <lightning-card title={acc.Name} icon-name="standard:account">
+                            <b>Phone Number : </b> {acc.Phone}   <p></p>
+                            <b>Fax : </b> {acc.Fax}   <p></p>
+                            <b>Industry : </b> {acc.Industry}   <p></p>
+                            <b>Rating : </b> {acc.Rating}   <p></p>
+                            <b>Description : </b> {acc.Description}   <p></p>
+                          </lightning-card>
+                        </div>
+                        
+                    </lightning-layout-item>
+                </template>
+            </template>
+        </lightning-layout>
+
+        <p><b>=======================================Display Account In Tabular  Format========================================================================</b></p>
+
+        <br/>
+        
+        <lightning-datatable key-field="id" data={acc.data} columns={columns} hide-checkbox-column>
+        </lightning-datatable>
+
+        <p><b>======================wire a funtion ================================================================================</b></p>
+
+        <br/>
+        <lightning-datatable key-field="id" data={myData} columns={columns} hide-checkbox-column>
+        </lightning-datatable>
+
+        <p><b>======================wire a funtion ================================================================================</b></p>
+
+    </lightning-card>
+</template>

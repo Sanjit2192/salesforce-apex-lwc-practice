@@ -1,0 +1,41 @@
+<template>
+    <lightning-card title="LWC- Loop Array Data">
+
+        <p><b>********************************************Data As It Is*********************************</b></p><br/>
+
+        <p><b>My All Brothers Are : {brothers}</b></p> <br/>
+
+        <p><b>********************************************Data Template Each - LOOP*********************************</b></p><br/>
+            <template for:each={brothers}   for:item=fr>
+                <p key={fr}>Hello How Are You {fr}</p>
+            </template> <br/>
+
+
+        <p><b>********************************************Data Template Iterator - LOOP*********************************</b></p><br/>
+
+            <template iterator:it={brothers}>
+                <p key={it.value} > Hello How Are You {it.value} </p>
+            </template>
+
+             <p><b>********************************************JSON - Data*********************************</b></p><br/>
+
+             <p>Employee Name:{emp.Name}</p> <p></p>
+             <p>Employee City:{emp.City}</p> <p></p>
+             <p>Employee Phone:{emp.Phone}</p> <p></p>
+             <p>Employee Company:{emp.Company}</p> <p></p>
+             <p>Employee Salary:{emp.Salary}</p> <p></p>
+
+
+             <br></br>
+
+             <template iterator:bros={brothers}>
+                <div key={bros.value} class="myBox">
+                    {bros.value}
+                </div>
+                
+
+             </template>
+        
+
+    </lightning-card>
+</template>

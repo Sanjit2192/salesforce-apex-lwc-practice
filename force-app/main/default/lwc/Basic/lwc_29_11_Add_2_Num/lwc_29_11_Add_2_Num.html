@@ -1,0 +1,27 @@
+<template>
+    <p><b>************************************Lighning Pagess******************************************</b></p>
+    <lightning-card title ='LWC - Addition of 2 numbers' >
+
+        <lightning-input label="Enter 1st Number : " onchange={CapNum1} value={LTNum1}></lightning-input>
+        <lightning-input label="Enter 2nd Number : "  onchange={CapNum2} value={LTNum2}></lightning-input>
+
+        <lightning-button label="Calculate" variant="success" onclick={AddMe} icon-name="standard:variable"></lightning-button>
+        <lightning-button label="Clear" variant="destructive" onclick={ClearMe} icon-name="utility:clear"></lightning-button>
+
+        <p><b>The result is : {result1}</b></p>
+    </lightning-card>
+
+        <p><b>************************************HTML Pagess******************************************</b></p>
+
+        Enter 1st Number :<input onchange={captureNum1} value={HTNum1}/> <p></p>
+        Enter 2nd Number :<input  onchange={captureNum2} value={HTNum2}/> <p></p> 
+        <button onclick={Addme1} >Calculate</button>
+        <button onclick={ClearMe1} >Clear</button>
+
+        <p><b>The result is : {result2}</b></p>
+        <p><b>The result is : {result2}</b></p>
+        <p><b>The result is : {result2}</b></p>
+        <p><b>The result is : {result2}</b></p>
+
+
+</template>

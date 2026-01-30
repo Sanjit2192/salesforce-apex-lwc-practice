@@ -1,0 +1,20 @@
+<template>
+    <lightning-card title="Get Record - Account" icon-name="standard:account">
+        <div class="slds-p-around_medium">
+            <template if:true={hasData}>
+                <div class="slds-m-bottom_small">
+                    <p><b>Account Name :</b> {accName}</p>
+                    <p><b>Phone :</b> {accPhone}</p>
+                    <p><b>Fax :</b> {accFax}</p>
+                    <p><b>Rating :</b> {accRating}</p>
+                    <p><b>Industry :</b> {accIndustry}</p>
+                    <p><b>Description :</b> {accDescription}</p>
+                </div>
+            </template>
+
+            <template if:false={hasData}>
+                <div class="slds-p-around_medium">Loading Account Data...</div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

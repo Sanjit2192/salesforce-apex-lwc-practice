@@ -1,0 +1,22 @@
+<template>
+
+    <lightning-card title="Area Of Triangle" icon-name="standard:account">
+
+        <p><b>Area Calculator</b></p>
+
+    <lightning-input  label="Enter the Base " onchange={CapBase}  value={Base}></lightning-input>
+    <lightning-input  label="Enter the Height " onchange={CapHeight} value={Height}></lightning-input>
+
+
+    <lightning-button label="Calculate" onclick={CalculateMe} icon-name="standard:variable" variant="success"></lightning-button>
+    <lightning-button label="Clear" onclick={ClearMe} icon-name="utility:clear" variant="destructive"></lightning-button>
+
+
+    <p>=========================*********************=======================**********************************</p>
+
+    <p><b>Area Of Traingle is : {area}</b></p>
+
+
+    </lightning-card>
+    
+</template>

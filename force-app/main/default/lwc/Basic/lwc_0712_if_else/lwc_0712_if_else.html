@@ -1,0 +1,19 @@
+<template>
+    <lightning-card title ='Conditional Statements'>
+
+        <template lwc:if={var1}>
+            <b>Gold Medal</b>
+        </template>
+        <template lwc:elseif={var2}>
+            <b>Silver medal</b>
+        </template>
+        <template lwc:elseif={var3}>
+            <b>Bronze medal</b>
+        </template>
+        <template lwc:else>
+            <b>Iron medal</b>
+        </template>
+
+
+    </lightning-card>
+</template>

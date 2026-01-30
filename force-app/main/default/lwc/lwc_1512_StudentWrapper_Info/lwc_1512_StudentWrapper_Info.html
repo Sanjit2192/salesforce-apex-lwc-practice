@@ -1,0 +1,22 @@
+<template>
+    <lightning-card title="Applicant Entry" icon-name="standard:contact">
+
+        <lightning-input label="First Name" value={FirstName} onchange={camFName}></lightning-input>
+        <lightning-input label="Middle Name" value={MiddleName} onchange={camMName}></lightning-input>
+        <lightning-input label="Last Name" value={LastName} onchange={camLName}></lightning-input>
+        <lightning-input label="Phone Number" value={PhoneNumber} onchange={camPHName}></lightning-input>
+        <lightning-input label="Email" value={Email} onchange={camEName}></lightning-input>
+        <lightning-input label="City" value={City} onchange={camCName}></lightning-input>
+        <lightning-input label="State" value={State} onchange={camSName}></lightning-input> <br/>
+
+        <lightning-input label="Indian Citizen" onchange={camIndCitiName} type="checkbox"></lightning-input> <br/> 
+
+        <span>
+            <lightning-button label="Save Details" variant="brand" icon-name="utility:save" onclick={saveDetails}></lightning-button> 
+            <lightning-button label="Clear Details" variant="destructive" icon-name="utility:clear" onclick={clearDetails}></lightning-button> <br/><br/>
+        </span>
+       
+        <lightning-datatable key-field="key" data={applicants} columns={columns}></lightning-datatable>
+
+    </lightning-card>
+</template>

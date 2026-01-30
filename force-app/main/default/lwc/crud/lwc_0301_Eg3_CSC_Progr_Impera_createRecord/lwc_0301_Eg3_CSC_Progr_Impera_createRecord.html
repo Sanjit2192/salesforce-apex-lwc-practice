@@ -1,0 +1,16 @@
+<template>
+    <lightning-card title="LWC- CSC- Imperation - Create Record" icon-name="standard:account">
+        <lightning-input label="Enter Account Name" value={accName} onchange={capAccName}></lightning-input>
+        <lightning-input label="Enter Account Phone" value={accPhone}  onchange={capAccPhone}></lightning-input>
+        <lightning-input label="Enter Account Fax"  value={accFax} onchange={capAccFax}></lightning-input>
+        <lightning-input label="Enter Account Industry" value={accIndustry} onchange={capAccIndustry}></lightning-input>
+        <lightning-input label="Enter Account Rating" value={accRating}  onchange={capAccRating}></lightning-input>
+        <lightning-input label="Enter Account Type" value={accType}  onchange={capAccType}></lightning-input>
+        <lightning-input label="Enter Account Description" value={accDescription} onchange={capAccDescription}></lightning-input>
+
+        <lightning-button  label="Save" variant="success" icon-name="utility:save" onclick={saveMe}></lightning-button>
+        <lightning-button  label="Clear" variant="destructive" icon-name="utility:clear" onclick={clearMe}></lightning-button>
+        
+
+    </lightning-card>
+</template>

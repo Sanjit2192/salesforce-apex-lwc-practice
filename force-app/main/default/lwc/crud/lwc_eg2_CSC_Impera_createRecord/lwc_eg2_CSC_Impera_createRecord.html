@@ -1,0 +1,28 @@
+<template>
+    <lightning-card title="Create Lead Using Imperative Method" icon-name="standard:lead" >
+
+        <div class="Input">
+
+            <lightning-input label="First Name" value={FirstName} onchange={capFirstName}></lightning-input>
+            <lightning-input label="Last Name" value={LastName} onchange={capLastName}></lightning-input>
+            <lightning-input label="Company" value={Company} onchange={capCompany}></lightning-input>
+            <lightning-input label="Phone" value={Phone} onchange={capPhone}></lightning-input>
+            <lightning-input label="Email" value={Email} onchange={capEmail}></lightning-input>
+            <lightning-input label="Title" value={Title} onchange={capTitle}></lightning-input>
+        
+            <lightning-combobox label="Rating" value={Rating} onchange={capRating} options={ratingOptions}></lightning-combobox>
+        </div>
+
+        <div slot="footer">
+            <lightning-button label="Create" onclick={handleCreate} variant="brand" icon-name="utility:create"></lightning-button>
+        </div>
+
+        <p></p>
+        
+
+
+        <p>------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------</p>
+
+    </lightning-card>
+    
+</template>

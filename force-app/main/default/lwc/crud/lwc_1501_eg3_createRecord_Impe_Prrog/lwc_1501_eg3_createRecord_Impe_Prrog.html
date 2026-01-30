@@ -1,0 +1,49 @@
+<template>
+    <lightning-card title="New Lead Entry" icon-name="standard:lead">
+        <template if:true={showSpinner}>
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </template>
+
+        <div class="slds-p-around_medium">
+            <lightning-layout multiple-rows="true">
+                
+                <lightning-layout-item size="12" medium-device-size="6" padding="around-small">
+                    <lightning-input label="First Name" value={FirstName} onchange={capFirstName}></lightning-input>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" medium-device-size="6" padding="around-small">
+                    <lightning-input label="Last Name" value={LastName} onchange={capLastName} required></lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="12" medium-device-size="6" padding="around-small">
+                    <lightning-input type="tel" label="Phone" value={Phone} onchange={capPhone}></lightning-input>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" medium-device-size="6" padding="around-small">
+                    <lightning-input type="email" label="Email" value={Email} onchange={capEmail}></lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="12" medium-device-size="6" padding="around-small">
+                    <lightning-input label="Company" value={Company} onchange={capCompany} required></lightning-input>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" medium-device-size="6" padding="around-small">
+                    <lightning-input label="Fax" value={Fax} onchange={capFax}></lightning-input>
+                </lightning-layout-item>
+
+                <lightning-layout-item size="12" medium-device-size="4" padding="around-small">
+                    <lightning-combobox label="Industry" options={industryOptions} value={Industry} onchange={capIndustry}></lightning-combobox>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" medium-device-size="4" padding="around-small">
+                    <lightning-combobox label="Rating" options={ratingOptions} value={Rating} onchange={capRating}></lightning-combobox>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" medium-device-size="4" padding="around-small">
+                    <lightning-combobox label="Status" options={statusOptions} value={Status} onchange={capStatus}></lightning-combobox>
+                </lightning-layout-item>
+
+            </lightning-layout>
+
+            <div class="slds-m-top_medium slds-align_absolute-center">
+                <lightning-button label="Clear Form" onclick={handleClearBtn} variant="neutral" class="slds-m-right_small"></lightning-button>
+                <lightning-button label="Create Lead" onclick={handleSaveBtn} variant="brand" icon-name="utility:add"></lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>

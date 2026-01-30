@@ -1,0 +1,38 @@
+<template>
+    <lightning-card title="Get Records Through Wire" icon-name="standard:contact">
+
+         <lightning-input label="Enter Contact Last Name to Get Record" type="search" onchange={capSearchText}></lightning-input> 
+        <lightning-button label="Get Records" variant="brand" icon-name="utility:contact" onclick={getRecord}></lightning-button>
+
+        <p></p>
+        <p><b>=======================================Display Account In Visiting Card Format========================================================================</b></p>
+
+
+        <lightning-layout multiple-rows="true">
+            <template if:true={con.data}>
+                <template for:each={con.data} for:item="con">
+                    <lightning-layout-item key={con.Id} size="3">
+                        <lightning-card icon-name="standard:contact">
+                            <div slot="title">
+                                <b>{con.FirstName} {con.LastName}</b>
+
+                            </div>
+                            <b>Phone Number : </b> {con.Phone} <p></p>
+                            <b>Email : </b>        {con.Email} <p></p>
+                            <b>Fax : </b>          {con.Fax} <p></p>
+                            <b>MailingCity : </b>  {con.MailingCity} <p></p>
+                            <b>MailingCountry : </b> {con.MailingCountry} <p></p>
+                            <b>Description : </b>  {con.Description} <p></p>
+                        </lightning-card>
+                    </lightning-layout-item>
+                </template>
+            </template>
+        </lightning-layout>
+
+
+
+
+
+
+    </lightning-card>
+</template>

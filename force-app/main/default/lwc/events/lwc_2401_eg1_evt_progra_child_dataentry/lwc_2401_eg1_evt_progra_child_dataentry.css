@@ -1,0 +1,29 @@
+/* Card styling */
+lightning-card {
+    --slds-c-card-color-background: #f4f6f9;
+    --slds-c-card-radius-border: 12px;
+}
+
+/* Input spacing */
+lightning-input {
+    margin-bottom: 12px;
+}
+
+/* Center buttons */
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+/* Submit button custom look */
+.submit-btn {
+    --slds-c-button-brand-color-background: #1b96ff;
+    --slds-c-button-brand-color-background-hover: #0b5cab;
+}
+
+/* Clear button custom look */
+.clear-btn {
+    --slds-c-button-destructive-color-background: #ea001e;
+}

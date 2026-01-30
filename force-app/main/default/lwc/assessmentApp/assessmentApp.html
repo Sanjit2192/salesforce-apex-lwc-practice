@@ -1,0 +1,78 @@
+<template>
+
+    <lightning-card title="Online Assessment Exam Platform " icon-name="standard:education" >
+
+        <div slot="actions">
+            <lightning-button-icon  icon-name={themeIcon} onclick={toggleTheme} alternative-text="Toggle Theme" ></lightning-button-icon>
+        </div>
+
+        <div class={themeClass} >
+            <template if:true={isFormStep}>
+                
+                <div class="login-form">
+                    <h2 style="text-align:center; font-weight:bold; font-size:15px">Candidate Login</h2>
+                    <lightning-input label="Name" value={userDetails.name} data-id="name" onchange={handleInputChange}></lightning-input>
+                    <lightning-input label="Email" value={userDetails.email} data-id="email" onchange={handleInputChange} ></lightning-input>
+
+                    <lightning-combobox label="Select Domain" value={userDetails.domain} data-id="domain" options={domainOptions} onchange={handleInputChange}></lightning-combobox>
+
+                    <div class="center-btn">
+                        <lightning-button label="Start Exam" onclick={startAssessment} variant="brand" ></lightning-button>
+                    </div>
+                </div>
+            </template>
+
+
+            <template if:true={isQuestionStep}>
+                <div class="wrapper">
+
+                    <div class="sidebar">
+                        <p><strong>User:</strong> {userDetails.name}</p>
+                        <p><strong>Domain:</strong> {userDetails.domain}</p>
+                    </div>
+
+                    <h3>Questions</h3>
+
+                    <div class="number-grid">
+                        <template for:each={questionPalette} for:item="item">
+                            <div key={item.id} class={item.cssClass}  data-index={item.index}  >{item.number}</div>
+                        </template>
+                    </div>
+                </div>
+
+                <div class="main">
+                    <div class="question-header">
+                        <span class="q-num">Q{currentQuestionNumber}.</span>
+                        <span>{currentQuestion.question}</span>
+                    </div>
+
+                    <div class="options-area"> 
+                        <lightning-radio-group name="radioGroup" options={currentQuestion.options} value={currentQuestion.selected} onchange={selectAnswer}></lightning-radio-group>
+                    </div>
+
+                    <div class="footer">
+                        <lightning-button label="Previous" onclick={prev} disabled={isFirstQuestion}></lightning-button>
+
+                        <template if:false={isLastQuestion}>
+                            <lightning-button label="Next" onclick={next} variant="brand" class="next-btn"></lightning-button>
+                        </template>
+
+                        <template if:true={isLastQuestion}>
+                            <lightning-button label="Submit" variant="neutral" onclick={submit} ></lightning-button>
+                        </template>
+                    </div>
+                </div>
+            </template>
+
+            <template if:true={isSuccessStep}>
+                <div class="result-box">
+                    <h1>Exam Submitted!</h1>
+                    <p>Your Score: {score} / {totalQuestions}</p>
+
+                    <lightning-button label="Restart" onclick={restart} ></lightning-button>
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

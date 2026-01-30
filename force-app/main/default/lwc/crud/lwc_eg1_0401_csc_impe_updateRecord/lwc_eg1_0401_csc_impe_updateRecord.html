@@ -1,0 +1,14 @@
+<template>
+    <lightning-card title="Client Side Imperation - Update" icon-name="utility:heart">
+
+        <lightning-input label="Enter Account Name to Search" type="search" onchange={capSearchMe}></lightning-input>
+
+        <lightning-button label="Search" icon-name="utility:search" variant="brand" onclick={SearchME} ></lightning-button>
+
+        <template if:true={detail.data}>
+            <lightning-datatable key-field="Id" data={detail.data} columns={colmn} onsave={handleSave} draft-values={draftValues} hide-checkbox-column ></lightning-datatable>
+        </template>
+     
+
+    </lightning-card>
+</template>

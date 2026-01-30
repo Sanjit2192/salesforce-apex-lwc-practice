@@ -1,0 +1,17 @@
+<template>
+    <lightning-card title="Employee Details" icon-name="standard:contact">
+
+        <lightning-input label="Enter Employee First Name" onchange={capFirstNam}></lightning-input>
+        <lightning-input label="Enter Employee Last Name" onchange={capFLastNam}></lightning-input>
+        <lightning-input label="Enter Employee Phone" onchange={capPhoneNam}></lightning-input>
+        <lightning-input label="Enter Employee Email" onchange={capEmailNam}></lightning-input>
+
+        <lightning-button label="Submit" onclick={handleSubmit} variant="success" icon-name="utility:flow"></lightning-button>
+
+        <p>----------------------------------------------------------------------------------------------------------</p>
+
+
+        
+    </lightning-card>
+    
+</template>

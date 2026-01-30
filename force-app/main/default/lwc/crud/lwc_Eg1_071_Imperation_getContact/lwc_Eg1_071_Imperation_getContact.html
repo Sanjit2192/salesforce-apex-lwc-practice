@@ -1,0 +1,38 @@
+<template>
+    <lightning-card title="Search Contacts with given Keyword" icon-name="standard:contact" style="font-weight: bold; font-size:20px " >
+        <lightning-input label="Enter Contact Name to Search" onchange={captureSearch} style="font-weight: bold; font-size:15px; width:50%; margin-left:10px"></lightning-input>
+
+        <lightning-button label="Search" variant="brand" icon-name="utility:search" onclick={handleSearch} style="margin-left: 10px; padding-top:20px" ></lightning-button>
+
+
+        <p><b>=======================****************************************************======================================================================================</b></p>
+   
+
+        <lightning-layout multiple-rows="true">
+            <template if:true={contacts}>
+                <template for:each={contacts} for:item="cont">
+                    <lightning-layout-item key={cont.id} size="4">
+                        <lightning-card icon-name="standard:contact" class="data">
+                            <div slot="title">
+                                <b>{cont.FirstName} {cont.LastName}</b>  
+                            </div>
+                            <b>Phone : </b> {cont.Phone} <p></p>
+                            <b>Email : </b> {cont.Email} <p></p>
+                            <b>Fax : </b> {cont.Fax} <p></p>
+                        </lightning-card>
+
+                    </lightning-layout-item>
+
+                </template>
+            </template>
+        </lightning-layout>
+
+  <p><b>=======================****************************************************======================================================================================</b></p>
+
+
+
+  <lightning-datatable key-field="Id" columns={column} data={contacts} draft-values={draftValues} onsave={saveUpdate}></lightning-datatable>
+
+    </lightning-card>
+    
+</template>

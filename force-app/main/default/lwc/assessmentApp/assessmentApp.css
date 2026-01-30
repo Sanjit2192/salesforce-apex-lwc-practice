@@ -1,0 +1,151 @@
+/* --- APP CONTAINER --- */
+.app-container {
+    padding: 0;
+    min-height: 600px;
+    background-color: #ffffff;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    overflow: hidden; /* Keeps rounded corners */
+}
+
+/* --- FLEX LAYOUT (Left Bar + Main Content) --- */
+.wrapper {
+    display: flex;
+    height: 600px; /* Fixed height for the exam window */
+}
+
+/* --- LEFT SIDEBAR (The Green Bar) --- */
+.sidebar {
+    width: 90px; /* Narrow vertical bar */
+    background-color: #e8f5e9; /* Light Green Background */
+    border-right: 2px solid #2e844a; /* Darker green border */
+    padding: 15px 10px;
+    overflow-y: auto; /* Scroll if many questions */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center buttons */
+}
+
+/* Title inside sidebar (Optional) */
+.sidebar h3 {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #2e844a;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* The Vertical List of Numbers */
+.number-grid {
+    display: flex;
+    flex-direction: column; /* Stack vertically */
+    gap: 12px; /* Space between buttons */
+    width: 100%;
+}
+
+/* --- BUTTON STYLES (Green Boxes) --- */
+.box {
+    width: 100%;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #4bca81; /* Default Green Button */
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: all 0.2s;
+}
+
+/* Active Question (Darker Green + Border) */
+.box.active {
+    background-color: #1f6b36; /* Dark Green */
+    border: 2px solid #fff;
+    transform: scale(1.05);
+}
+
+/* Answered Question (Optional visual cue) */
+.box.answered {
+    background-color: #2e844a; /* Mid Green */
+}
+
+/* --- MAIN CONTENT (Right Side) --- */
+.main {
+    flex: 1; /* Takes remaining space */
+    padding: 40px;
+    background-color: #ffffff;
+    position: relative;
+    overflow-y: auto;
+}
+
+/* User Info at Top Right */
+.user-info-top {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    text-align: right;
+    font-size: 12px;
+    color: #666;
+    background: #f3f3f3;
+    padding: 5px 10px;
+    border-radius: 15px;
+}
+
+/* Question Styling */
+.question-header {
+    margin-top: 20px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #f3f3f3;
+    padding-bottom: 20px;
+}
+
+.q-num {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2e844a; /* Green Number */
+    margin-right: 15px;
+}
+
+.q-text {
+    font-size: 18px;
+    font-weight: 500;
+    color: #333;
+}
+
+.options-area {
+    margin-left: 10px;
+    margin-bottom: 50px;
+}
+
+/* --- FOOTER BUTTONS --- */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto; /* Push to bottom if flex container */
+}
+
+/* --- UTILS --- */
+.login-form, .result-box {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.center-btn
+{
+    padding-top: 15px;
+    align-items: center;
+}
+
+/* Dark Mode Overrides */
+.dark-mode .app-container { background-color: #222; border-color: #444; }
+.dark-mode .sidebar { background-color: #1a1a1a; border-right-color: #333; }
+.dark-mode .main { background-color: #222; color: #fff; }
+.dark-mode .q-text { color: #fff; }

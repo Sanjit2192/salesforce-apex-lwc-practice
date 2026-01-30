@@ -1,0 +1,15 @@
+<template>
+    <lightning-card title="New Contact Creation" icon-name="standard:contact">
+        <lightning-input label="Contact First Name" onchange={capFName}></lightning-input>
+        <lightning-input label="Contact Last Name" onchange={capLName}></lightning-input>
+        <lightning-input label="Contact Email" onchange={capEmail}></lightning-input>
+        <lightning-input label="Contact Phone" onchange={capPhone}></lightning-input>
+
+        <lightning-button label="Save" icon-name="utility:save" variant="success" onclick={saveMe}></lightning-button>
+
+
+        <p><b>{Msgggg}</b></p>
+
+    </lightning-card>
+    
+</template>

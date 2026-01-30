@@ -1,0 +1,28 @@
+<template>
+    <lightning-card title="LWC - EMPLOYEE DATA ENTRY">
+        <div class="slds-m_medium">
+            <lightning-input label="Employee Name" onchange={capName} value={empName}></lightning-input>
+            <lightning-input label="Employee City" onchange={capCity} value={empCity}></lightning-input>
+            <lightning-input label="Employee Salary" onchange={capSalary} value={empSalary}></lightning-input>
+            <lightning-input label="Employee Id" onchange={capId} value={empId}></lightning-input>
+        </div>
+
+        <div class="button-group">
+            <lightning-button
+                label="Submit"
+                icon-name="utility:submit"
+                variant="brand"
+                class="submit-btn"
+                onclick={handleSubmit}>
+            </lightning-button>
+
+            <lightning-button
+                label="Clear"
+                icon-name="utility:clear"
+                variant="destructive"
+                class="clear-btn"
+                onclick={handleClear}>
+            </lightning-button>
+        </div>
+    </lightning-card>
+</template>
